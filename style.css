@@ -1,0 +1,175 @@
+/* Tema Claro */
+:root{
+--bg-color: #ffffff;
+--text-color: #111111;
+--borda: #e5e7eb;
+--caixa: #f8fafc;
+--acao: #2563eb;
+}
+
+/* Tema Escuro */
+:root[data-tema="escuro"]{
+--bg-color: #111111;
+--text-color: #ffffff;
+--borda: #1f2937;
+--caixa: #374151;
+--acao: #3b82f6;
+}
+
+/* Reset */
+*{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html, body{
+height: 100%;
+}
+
+/* Container padrão */
+.container{
+width: 100%;
+max-width: 1100px;
+margin: 0 auto;
+padding: 0 1rem;
+}
+
+/* Corpo */
+body{
+font-family: Arial, sans-serif;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+background-color: var(--bg-color);
+color: var(--text-color);
+transition: all 0.3s ease;
+}
+
+/* Header */
+.topo{
+border-bottom: 1px solid var(--borda);
+}
+
+.topo .container{
+display: flex;
+flex-direction: column;
+gap: .5rem;
+align-items: center;
+padding: 1rem 0;
+}
+
+/* Caixa */
+.caixa{
+border: 1px solid var(--borda);
+background-color: var(--caixa);
+border-radius: .5rem;
+padding: 1.5rem;
+width: 100%;
+max-width: 500px;
+margin: 2rem auto;
+}
+
+/* Textos */
+h1{
+font-size: 1.5rem;
+text-align: center;
+}
+
+p{
+margin: 1rem 0;
+text-align: center;
+}
+
+/* Form */
+form{
+display: flex;
+flex-direction: column;
+gap: .5rem;
+}
+
+label{
+font-weight: 600;
+font-size: 0.9rem;
+}
+
+input{
+padding: .7rem .9rem;
+border: 1px solid var(--borda);
+border-radius: .5rem;
+background-color: var(--bg-color);
+color: var(--text-color);
+width: 100%;
+}
+
+/* Botões */
+.btn{
+padding: .7rem;
+border: 1px solid var(--borda);
+background: var(--bg-color);
+color: var(--text-color);
+border-radius: .5rem;
+cursor: pointer;
+width: 100%;
+}
+
+.btn.primario{
+margin-top: 1rem;
+background-color: var(--acao);
+color: #ffffff;
+}
+
+/* Rodapé */
+.rodape{
+border-top: 1px solid var(--borda);
+height: 60px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #6b7280;
+margin-top: auto;
+text-align: center;
+}
+
+/* ========================= */
+/* 📱 TABLET (>= 768px) */
+/* ========================= */
+@media (min-width: 768px){
+
+```
+.topo .container{
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+h1{
+    font-size: 1.8rem;
+}
+
+.btn{
+    width: auto;
+}
+
+form{
+    gap: .75rem;
+}
+```
+
+}
+
+/* ========================= */
+/* 💻 DESKTOP (>= 1024px) */
+/* ========================= */
+@media (min-width: 1024px){
+
+```
+.caixa{
+    padding: 2rem;
+}
+
+h1{
+    font-size: 2rem;
+}
+```
+
+}
