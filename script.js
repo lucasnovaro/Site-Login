@@ -1,12 +1,43 @@
-const root = document.documentElement;
-const btn = document.getElementById("btnTema");
+const formulario = document.getElementById("formulario");
 
-btn.addEventListener("click", () => {
-    const escuro = root.getAttribute("data-tema") === "escuro";
+formulario.addEventListener("submit", async (e) => {
 
-    if (escuro) {
-        root.removeAttribute("data-tema");
-    } else {
-        root.setAttribute("data-tema", "escuro");
+    e.preventDefault();
+
+    const nome = document.getElementById("nome").value;
+    const email = document.getElementById("email").value;
+
+    try {
+
+        const resposta = await fetch("http://localhost:3000/inscrever", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                nome,
+                email
+            })
+
+        });
+
+        console.log("STATUS:", resposta.status);
+
+        const texto = await resposta.text();
+
+        console.log("RESPOSTA BRUTA:", texto);
+
+        const dados = JSON.parse(texto);
+
+        alert(dados.mensagem);
+
+    } catch (erro) {
+
+        console.log("ERRO COMPLETO:", erro);
+
     }
+
 });
